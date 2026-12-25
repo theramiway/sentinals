@@ -1,0 +1,22 @@
+project_name: "Demo Commerce API"
+target:
+  base_url: "http://127.0.0.1:8000"
+  allowed_hosts:
+    - "127.0.0.1"
+    - "localhost"
+  default_headers:
+    Content-Type: "application/json"
+    X-Test-Runner: "Sentinals-Agent"
+
+guardrails:
+  max_steps: 6
+  max_tokens_per_run: 12000
+  request_timeout_seconds: 5.0
+
+business_rules:
+  - id: "RULE-01"
+    description: "Users can purchase a maximum of 4 tickets per order."
+  - id: "RULE-02"
+    description: "Order quantity must always be a positive integer (>= 1)."
+  - id: "RULE-03"
+    description: "Coupon code 'EXPIRED50' must be rejected with HTTP 422."
